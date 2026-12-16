@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Euphoria Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="decoyOverlay" class="decoy hidden">
+  <div id="decoyTopBar" class="decoy-bar">
+    <span>US History — Reconstruction Study Guide (Read-Only)</span>
+    <button type="button" id="unlockDecoyBtn" class="decoy-btn">Return to Studio</button>
+  </div>
+  <div class="decoy-page">
+    <h2>Chapter 7: Reconstructing America (1865–1877)</h2>
+    <p><strong>13th Amendment (1865):</strong> Abolished slavery and involuntary servitude across the United States.</p>
+    <p><strong>14th Amendment (1868):</strong> Granted citizenship to all persons born or naturalized in the U.S. and guaranteed equal protection under the law.</p>
+    <p><strong>15th Amendment (1870):</strong> Prohibited denying the right to vote based on race, color, or previous condition of servitude.</p>
+    <p><strong>Freedmen's Bureau:</strong> Created by Congress to provide food, housing, medical aid, and schools for formerly enslaved people.</p>
+  </div>
+</div>
+
+<div id="pinOverlay" class="modal-wrap hidden">
+  <div class="card modal-box center">
+    <span class="pill">PRIVACY LOCK ACTIVE</span>
+    <h2>Enter 4-Digit PIN</h2>
+    <p class="dim">Locked automatically for your privacy.</p>
+    <input id="pinUnlockIn" type="password" maxlength="4" placeholder="••••" class="pin-input">
+    <p id="pinErr" class="err-msg"></p>
+    <div class="inline-row center-row">
+      <button type="button" id="pinUnlockBtn" class="btn blue">Unlock Studio</button>
+      <button type="button" id="pinDecoyBtn" class="btn outline">Open Study Shield</button>
+    </div>
+  </div>
+</div>
+
+<div id="bugModal" class="modal-wrap hidden">
+  <div class="card modal-box stack">
+    <span class="pill">AUTUMNDEV-TEAM BUG TRACKER</span>
+    <h2>Report a Bug</h2>
+    <p class="dim">Spot a glitch? Describe it below to submit directly to our GitHub Issues tracker or copy the report.</p>
+    <select id="bugArea">
+      <option value="Study Shield / Safety">Area: Study Shield / Safety Tools</option>
+      <option value="Voice & Pitch Lab">Area: Voice &amp; Pitch Lab</option>
+      <option value="Checklist / Scrapbook / Goals">Area: Checklist / Scrapbook / Goals</option>
+      <option value="Mobile / iPad Layout">Area: Mobile / iPad Layout</option>
+    </select>
+    <textarea id="bugText" placeholder="What happened, and what device/browser are you using?"></textarea>
+    <div class="inline-row">
+      <button type="button" id="bugSubmitGhBtn" class="btn danger">Send to GitHub Issues</button>
+      <button type="button" id="bugCopyBtn" class="btn blue">Copy Report</button>
+      <button type="button" id="bugCloseBtn" class="btn outline">Close</button>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="top-row">
+    <div class="brand">
+      <span class="pill">V6.1 GITHUB RELEASE</span>
+      <h1>EUPHORIA STUDIO</h1>
+    </div>
+    <div class="controls">
+      <button type="button" id="btnOpenBugTop" class="mini-btn bug-btn">REPORT A BUG</button>
+      <button type="button" id="btnCloak" class="mini-btn">Tab Cloak: OFF</button>
+      <button type="button" id="btnDecoy" class="mini-btn blue-btn">Study Shield</button>
+      <button type="button" id="btnLockNow" class="mini-btn">Lock PIN</button>
+      <select id="selTheme" class="mini-select">
+        <option value="">Theme: Trans Pride</option>
+        <option value="grunge">Theme: Alt-Grunge</option>
+        <option value="lavender">Theme: Lavender Dusk</option>
+        <option value="cyber">Theme: Cyber Y2K</option>
+      </select>
+      <button type="button" id="btnQuickExit" class="mini-btn warn-btn">Quick Exit</button>
+    </div>
+  </div>
+  <nav class="jump-bar">
+    <a href="#sec-profile" class="jump-link">1. Dashboard</a>
+    <a href="#sec-story" class="jump-link">2. Autumn's Story</a>
+    <a href="#sec-affirm" class="jump-link">3. Affirmations</a>
+    <a href="#sec-daily" class="jump-link">4. Checklist</a>
+    <a href="#sec-pronouns" class="jump-link">5. Names &amp; Pronouns</a>
+    <a href="#sec-voice" class="jump-link">6. Voice &amp; Pitch Lab</a>
+    <a href="#sec-style" class="jump-link">7. Style &amp; Thrift</a>
+    <a href="#sec-goals" class="jump-link">8. Goal Sliders</a>
+    <a href="#sec-reset" class="jump-link">9. Reset Room</a>
+    <a href="#sec-scripts" class="jump-link">10. Scripts</a>
+    <a href="#sec-scrapbook" class="jump-link">11. Scrapbook</a>
+    <a href="#sec-safety" class="jump-link">12. PIN, Backup &amp; Help</a>
+  </nav>
+</header>
+<main class="container">
+  <section id="sec-profile" class="card hero">
+    <span class="pill">1. PROFILE &amp; LIVE DASHBOARD</span>
+    <h2 id="heroTitle">Welcome to Euphoria Studio, Autumn (she/her)!</h2>
+    <p class="dim">100% local-first trans teen sanctuary by AutumnDev-Team. Double-click any blank space or press Escape for instant Study Shield.</p>
+    <div class="inline-row gap-top">
+      <input id="profileNameIn" placeholder="Your Display Name" value="Autumn">
+      <select id="profilePronIn">
+        <option value="she/her">she / her</option>
+        <option value="they/them">they / them</option>
+        <option value="she/they">she / they</option>
+      </select>
+      <button type="button" id="saveProfileBtn" class="btn pink">Save Profile</button>
+    </div>
+    <div class="stats-grid gap-top">
+      <div class="stat-box"><b id="statPct">0%</b><span>Checklist</span></div>
+      <div class="stat-box"><b id="statReps">0</b><span>Voice Reps</span></div>
+      <div class="stat-box"><b id="statWish">0</b><span>Wishlist</span></div>
+      <div class="stat-box"><b id="statWins">0</b><span>Scrapbook</span></div>
+    </div>
+  </section>
+
+  <section id="sec-story" class="card">
+    <span class="pill">2. FOUNDER'S STORY &amp; HOPE</span>
+    <h2>My Story &amp; Where I'm Going</h2>
+    <div class="sub-card stack">
+      <p>Hi, I'm <strong>Autumn</strong> (she/her)—a teen trans girl, bass player, and web builder.</p>
+      <p>I started creating <strong>Euphoria Studio</strong> right in the middle of my own waiting season. When you're still counting down the days until you're eighteen, waiting to start your medical transition, and wishing everyday milestones already felt natural, having a safe place just to breathe and be yourself matters.</p>
+      <p>I built this studio for trans teens like me and my friends—with zero tracking, instant Study Shield privacy, and everyday tools for voice practice, style, and self-care. Right now, I'm chasing my music, studying history, and counting down toward college and full independence at eighteen. If you're in your waiting season too, hold on—your future is real, and you're going to get there.</p>
+    </div>
+  </section>
+
+  <section id="sec-affirm" class="card">
+    <span class="pill">3. DAILY AFFIRMATIONS</span>
+    <h2>Affirmation Deck &amp; Pinned Reminders</h2>
+    <div class="sub-card center">
+      <p id="affQuote" class="quote">"Your waiting season is temporary—your future is real, and you are already becoming who you are meant to be."</p>
+      <div class="inline-row center-row">
+        <button type="button" id="affNextBtn" class="btn blue">New Affirmation</button>
+        <button type="button" id="affPinBtn" class="btn pink">Pin to Board</button>
+      </div>
+    </div>
+    <ul id="affUl" class="saved-list"></ul>
+  </section>
+
+  <section id="sec-daily" class="card">
+    <span class="pill">4. DAILY ROUTINE</span>
+    <h2>Daily Euphoria &amp; Self-Care Checklist (<span id="chkLabel">0/6</span>)</h2>
+    <div class="progress-track"><div id="chkFill"></div></div>
+    <div id="chkContainer" class="stack gap-top"></div>
+    <div class="inline-row gap-top">
+      <input id="newTaskIn" placeholder="Add a custom daily task...">
+      <button type="button" id="addTaskBtn" class="btn pink">Add Task</button>
+      <button type="button" id="resetTaskBtn" class="btn outline">Reset</button>
+    </div>
+  </section>
+
+  <section id="sec-pronouns" class="card">
+    <span class="pill">5. IDENTITY LAB</span>
+    <h2>Name &amp; Pronoun Try-On Playground</h2>
+    <div class="two-col">
+      <div class="stack">
+        <input id="tryNameIn" value="Autumn" placeholder="Test Name">
+        <select id="tryPronSel">
+          <option value="she">she / her / hers</option>
+          <option value="they">they / them / theirs</option>
+          <option value="shethey">she / they</option>
+        </select>
+        <button type="button" id="runPronBtn" class="btn blue">Update Live Sentences</button>
+      </div>
+      <div id="pronPreviewBox" class="stack"></div>
+    </div>
+  </section>
+  <section id="sec-voice" class="card">
+    <span class="pill">6. VOICE &amp; PITCH LAB</span>
+    <h2>"Autumn's Vocal Stint" Warm-Up &amp; Pitch Synth</h2>
+    <div class="sub-card stack">
+      <h3>Step 0: Autumn's Vocal Stint Placement Cue</h3>
+      <p class="dim">1) Take a sip of water &amp; drop shoulders. 2) Hum a gentle, forward <strong>"Mhm..."</strong> so the buzz sits behind your front teeth (not deep in your chest). 3) Glide smoothly right into your first word!</p>
+      <div class="inline-row">
+        <span class="dim">Target Reference Pitch Tones (Tap to Hear):</span>
+        <button type="button" class="btn outline tone-btn" data-freq="174.61">F3 (Low)</button>
+        <button type="button" class="btn blue tone-btn" data-freq="220.00">A3 (Neutral)</button>
+        <button type="button" class="btn pink tone-btn" data-freq="261.63">C4 (Bright)</button>
+        <button type="button" class="btn blue tone-btn" data-freq="329.63">E4 (Light)</button>
+      </div>
+    </div>
+    <div class="two-col gap-top">
+      <div class="sub-card center">
+        <h3 id="vStepLbl">Step 1: Gentle Lip Trills</h3>
+        <div id="vClockLbl" class="clock">05:00</div>
+        <div class="inline-row center-row">
+          <button type="button" id="vStartBtn" class="btn blue">Start</button>
+          <button type="button" id="vPauseBtn" class="btn outline">Pause</button>
+          <button type="button" id="vResetBtn" class="btn outline">Reset</button>
+        </div>
+      </div>
+      <div class="sub-card center">
+        <h3>Practice Phrase</h3>
+        <p id="vPhraseLbl" class="quote">"Mhm... Hi, I'm Autumn! It's so good to see you today."</p>
+        <p class="dim">Saved Reps: <b id="vRepsLbl">0</b></p>
+        <div class="inline-row center-row">
+          <button type="button" id="vNextBtn" class="btn pink">Next Phrase</button>
+          <button type="button" id="vPlusBtn" class="btn blue">+1 Rep</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-style" class="card">
+    <span class="pill">7. STYLE &amp; THRIFT</span>
+    <h2>Alt / Grunge Outfit Generator &amp; Wishlist</h2>
+    <div class="sub-card center">
+      <p id="outfitLbl" class="quote">Leggings + grey arm &amp; leg warmers + fitted black top + katana waist belt</p>
+      <button type="button" id="outfitBtn" class="btn pink">Roll New Outfit Combo</button>
+    </div>
+    <div class="inline-row gap-top">
+      <input id="wishIn" placeholder="Add to thrift/makeup wishlist...">
+      <button type="button" id="wishBtn" class="btn blue">Save Item</button>
+    </div>
+    <ul id="wishUl" class="saved-list"></ul>
+  </section>
+
+  <section id="sec-goals" class="card">
+    <span class="pill">8. GOAL TRACKER</span>
+    <h2>Personal Milestone Sliders</h2>
+    <div class="inline-row">
+      <input id="goalIn" placeholder="Add a goal (e.g., Shavano Beltane Release May 1, CU Denver)...">
+      <button type="button" id="goalBtn" class="btn pink">Add Goal</button>
+    </div>
+    <div id="goalList" class="stack gap-top"></div>
+  </section>
+
+  <section id="sec-reset" class="card">
+    <span class="pill">9. RESET ROOM</span>
+    <h2>Dysphoria-to-Euphoria Reset Toolkit</h2>
+    <div class="two-col">
+      <div class="sub-card center">
+        <h3>4-4-6 Calming Breath</h3>
+        <div id="breathLbl" class="quote">Ready</div>
+        <button type="button" id="breathBtn" class="btn blue">Start 14s Cycle</button>
+      </div>
+      <div class="sub-card center">
+        <h3>Instant Grounding Prompt</h3>
+        <p id="groundLbl" class="quote">Throw on cozy layers, grab cold water, and play a comfort song.</p>
+        <button type="button" id="groundBtn" class="btn pink">Next Idea</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-scripts" class="card">
+    <span class="pill">10. SCRIPTS</span>
+    <h2>One-Click Copyable Scripts</h2>
+    <div class="stack">
+      <div class="sub-card">
+        <h3>Casual Text to a Friend</h3>
+        <p id="sc1">"Hey! Wanted to share something real—I'm trans and going by Autumn (she/her)."</p>
+        <button type="button" class="btn blue cpy-btn" data-src="sc1">Copy Text</button>
+      </div>
+      <div class="sub-card">
+        <h3>Quick Name / Pronoun Reminder</h3>
+        <p id="sc2">"Hey, quick reminder—I'm going by Autumn and using she/her now. Thanks!"</p>
+        <button type="button" class="btn blue cpy-btn" data-src="sc2">Copy Text</button>
+      </div>
+      <div class="sub-card">
+        <h3>Family Follow-Up</h3>
+        <p id="sc3">"When I came out to you, I meant it seriously. It hurts when it gets brushed aside, and I need us to talk when you're ready."</p>
+        <button type="button" class="btn blue cpy-btn" data-src="sc3">Copy Text</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-scrapbook" class="card">
+    <span class="pill">11. SCRAPBOOK</span>
+    <h2>Milestone &amp; Gender Euphoria Scrapbook</h2>
+    <div class="inline-row">
+      <input id="winIn" placeholder="Log a proud moment, first, or euphoria win...">
+      <button type="button" id="winBtn" class="btn pink">Save Win</button>
+    </div>
+    <ul id="winUl" class="saved-list"></ul>
+  </section>
+
+  <section id="sec-safety" class="card">
+    <span class="pill">12. SAFETY, BACKUP &amp; BUGS</span>
+    <h2>Privacy Lock, Backup Code, Support &amp; Bug Reports</h2>
+    <div class="two-col">
+      <div class="sub-card stack">
+        <h3>4-Digit PIN &amp; Auto-Lock</h3>
+        <p class="dim">Set a 4-digit PIN to auto-lock after 2 minutes idle or whenever you tap Lock PIN.</p>
+        <div class="inline-row">
+          <input id="pinSetIn" type="password" maxlength="4" placeholder="New 4-digit PIN">
+          <button type="button" id="pinSetBtn" class="btn blue">Set PIN</button>
+          <button type="button" id="pinClearBtn" class="btn outline">Off</button>
+        </div>
+        <p id="pinStatus" class="dim">PIN Status: Off</p>
+        <h3 class="gap-top">Device-to-Device Backup Code</h3>
+        <p class="dim">Copy a backup string to save your progress in Notes—zero cloud accounts needed.</p>
+        <div class="inline-row">
+          <button type="button" id="exportBtn" class="btn pink">Copy Backup Code</button>
+          <button type="button" id="importBtn" class="btn outline">Restore Code</button>
+        </div>
+        <input id="backupBox" placeholder="Paste backup code here to restore...">
+        <button type="button" id="wipeBtn" class="btn outline gap-top">Emergency Wipe All Local Data</button>
+      </div>
+      <div class="sub-card stack">
+        <h3>Free 24/7 Confidential Support</h3>
+        <p><strong>The Trevor Project:</strong> Call 1-866-488-7386 or Text START to 678-678</p>
+        <p><strong>Trans Lifeline:</strong> 1-877-565-8860</p>
+        <p><strong>The Center on Colfax (Denver):</strong> Rainbow Alley youth drop-in</p>
+        <button type="button" id="btnOpenBugBottom" class="btn danger gap-top">REPORT A BUG TO AUTUMNDEV-TEAM</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
