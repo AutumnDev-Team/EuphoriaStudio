@@ -45,7 +45,7 @@
       <option value="Study Shield / Safety">Area: Study Shield / Safety Tools</option>
       <option value="Voice & Pitch Lab">Area: Voice &amp; Pitch Lab</option>
       <option value="Checklist / Scrapbook / Goals">Area: Checklist / Scrapbook / Goals</option>
-      <option value="Mobile / iPad Layout">Area: Mobile / iPad Layout</option>
+      <option value="Personalization / Layout">Area: Personalization / Layout</option>
     </select>
     <textarea id="bugText" placeholder="What happened, and what device/browser are you using?"></textarea>
     <div class="inline-row">
@@ -59,7 +59,7 @@
 <header class="topbar">
   <div class="top-row">
     <div class="brand">
-      <span class="pill">V6.1 GITHUB RELEASE</span>
+      <span class="pill">V7.0 PERSONALIZED</span>
       <h1>EUPHORIA STUDIO</h1>
     </div>
     <div class="controls">
@@ -78,6 +78,7 @@
   </div>
   <nav class="jump-bar">
     <a href="#sec-profile" class="jump-link">1. Dashboard</a>
+    <a href="#sec-updates" class="jump-link">What's New</a>
     <a href="#sec-story" class="jump-link">2. Autumn's Story</a>
     <a href="#sec-affirm" class="jump-link">3. Affirmations</a>
     <a href="#sec-daily" class="jump-link">4. Checklist</a>
@@ -93,23 +94,45 @@
 </header>
 <main class="container">
   <section id="sec-profile" class="card hero">
-    <span class="pill">1. PROFILE &amp; LIVE DASHBOARD</span>
-    <h2 id="heroTitle">Welcome to Euphoria Studio, Autumn (she/her)!</h2>
-    <p class="dim">100% local-first trans teen sanctuary by AutumnDev-Team. Double-click any blank space or press Escape for instant Study Shield.</p>
+    <span class="pill">1. PERSONALIZED DASHBOARD</span>
+    <h2 id="heroTitle">Welcome to Euphoria Studio, Friend (they/them)!</h2>
+    <p class="dim">Enter your name and pronouns below to customize every script, voice phrase, and checklist across the entire studio. Double-click any blank space or press Escape for instant Study Shield.</p>
     <div class="inline-row gap-top">
-      <input id="profileNameIn" placeholder="Your Display Name" value="Autumn">
+      <input id="profileNameIn" placeholder="Enter Your Name...">
       <select id="profilePronIn">
         <option value="she/her">she / her</option>
-        <option value="they/them">they / them</option>
+        <option value="he/him">he / him</option>
+        <option value="they/them" selected>they / them</option>
         <option value="she/they">she / they</option>
+        <option value="he/they">he / they</option>
       </select>
-      <button type="button" id="saveProfileBtn" class="btn pink">Save Profile</button>
+      <button type="button" id="saveProfileBtn" class="btn pink">Personalize Studio</button>
     </div>
     <div class="stats-grid gap-top">
       <div class="stat-box"><b id="statPct">0%</b><span>Checklist</span></div>
       <div class="stat-box"><b id="statReps">0</b><span>Voice Reps</span></div>
       <div class="stat-box"><b id="statWish">0</b><span>Wishlist</span></div>
       <div class="stat-box"><b id="statWins">0</b><span>Scrapbook</span></div>
+    </div>
+  </section>
+
+  <!-- EDITABLE DEV LOG & ROADMAP CARD -->
+  <section id="sec-updates" class="card">
+    <span class="pill">DEV LOG &amp; ROADMAP</span>
+    <h2>What's New &amp; What's Next</h2>
+    <div class="two-col">
+      <div class="sub-card stack">
+        <h3>Just Added in V7.0</h3>
+        <p>• <strong>Full Custom Personalization:</strong> Your name &amp; pronouns automatically update all scripts, voice phrases, and checklist tasks</p>
+        <p>• Added <strong>Dev Log &amp; Roadmap</strong> section for live update announcements</p>
+        <p>• Expanded pronoun presets (she/her, he/him, they/them, she/they, he/they)</p>
+      </div>
+      <div class="sub-card stack">
+        <h3>Coming Next in V8.0</h3>
+        <p>• <strong>Offline Home-Screen App Mode:</strong> Install Euphoria Studio like a real phone/iPad app</p>
+        <p>• More alt/grunge &amp; masc/femme style generator presets</p>
+        <p>• Community feature suggestions via <strong>Report a Bug</strong></p>
+      </div>
     </div>
   </section>
 
@@ -153,11 +176,13 @@
     <h2>Name &amp; Pronoun Try-On Playground</h2>
     <div class="two-col">
       <div class="stack">
-        <input id="tryNameIn" value="Autumn" placeholder="Test Name">
+        <input id="tryNameIn" placeholder="Test Name">
         <select id="tryPronSel">
-          <option value="she">she / her / hers</option>
-          <option value="they">they / them / theirs</option>
-          <option value="shethey">she / they</option>
+          <option value="she/her">she / her / hers</option>
+          <option value="he/him">he / him / his</option>
+          <option value="they/them">they / them / theirs</option>
+          <option value="she/they">she / they</option>
+          <option value="he/they">he / they</option>
         </select>
         <button type="button" id="runPronBtn" class="btn blue">Update Live Sentences</button>
       </div>
@@ -166,9 +191,9 @@
   </section>
   <section id="sec-voice" class="card">
     <span class="pill">6. VOICE &amp; PITCH LAB</span>
-    <h2>"Autumn's Vocal Stint" Warm-Up &amp; Pitch Synth</h2>
+    <h2>Vocal Stint Warm-Up &amp; Pitch Synth</h2>
     <div class="sub-card stack">
-      <h3>Step 0: Autumn's Vocal Stint Placement Cue</h3>
+      <h3>Step 0: Forward Placement Cue</h3>
       <p class="dim">1) Take a sip of water &amp; drop shoulders. 2) Hum a gentle, forward <strong>"Mhm..."</strong> so the buzz sits behind your front teeth (not deep in your chest). 3) Glide smoothly right into your first word!</p>
       <div class="inline-row">
         <span class="dim">Target Reference Pitch Tones (Tap to Hear):</span>
@@ -189,8 +214,8 @@
         </div>
       </div>
       <div class="sub-card center">
-        <h3>Practice Phrase</h3>
-        <p id="vPhraseLbl" class="quote">"Mhm... Hi, I'm Autumn! It's so good to see you today."</p>
+        <h3>Personalized Practice Phrase</h3>
+        <p id="vPhraseLbl" class="quote">"Mhm... Hi, I'm Friend! It's so good to see you today."</p>
         <p class="dim">Saved Reps: <b id="vRepsLbl">0</b></p>
         <div class="inline-row center-row">
           <button type="button" id="vNextBtn" class="btn pink">Next Phrase</button>
@@ -202,13 +227,13 @@
 
   <section id="sec-style" class="card">
     <span class="pill">7. STYLE &amp; THRIFT</span>
-    <h2>Alt / Grunge Outfit Generator &amp; Wishlist</h2>
+    <h2>Outfit Combo Generator &amp; Wishlist</h2>
     <div class="sub-card center">
-      <p id="outfitLbl" class="quote">Leggings + grey arm &amp; leg warmers + fitted black top + katana waist belt</p>
+      <p id="outfitLbl" class="quote">High-waisted cargos + cropped tee + statement belt + combat boots</p>
       <button type="button" id="outfitBtn" class="btn pink">Roll New Outfit Combo</button>
     </div>
     <div class="inline-row gap-top">
-      <input id="wishIn" placeholder="Add to thrift/makeup wishlist...">
+      <input id="wishIn" placeholder="Add to thrift/style wishlist...">
       <button type="button" id="wishBtn" class="btn blue">Save Item</button>
     </div>
     <ul id="wishUl" class="saved-list"></ul>
@@ -218,7 +243,7 @@
     <span class="pill">8. GOAL TRACKER</span>
     <h2>Personal Milestone Sliders</h2>
     <div class="inline-row">
-      <input id="goalIn" placeholder="Add a goal (e.g., Shavano Beltane Release May 1, CU Denver)...">
+      <input id="goalIn" placeholder="Add a personal goal...">
       <button type="button" id="goalBtn" class="btn pink">Add Goal</button>
     </div>
     <div id="goalList" class="stack gap-top"></div>
@@ -242,22 +267,22 @@
   </section>
 
   <section id="sec-scripts" class="card">
-    <span class="pill">10. SCRIPTS</span>
+    <span class="pill">10. PERSONALIZED SCRIPTS</span>
     <h2>One-Click Copyable Scripts</h2>
     <div class="stack">
       <div class="sub-card">
         <h3>Casual Text to a Friend</h3>
-        <p id="sc1">"Hey! Wanted to share something real—I'm trans and going by Autumn (she/her)."</p>
+        <p id="sc1"></p>
         <button type="button" class="btn blue cpy-btn" data-src="sc1">Copy Text</button>
       </div>
       <div class="sub-card">
         <h3>Quick Name / Pronoun Reminder</h3>
-        <p id="sc2">"Hey, quick reminder—I'm going by Autumn and using she/her now. Thanks!"</p>
+        <p id="sc2"></p>
         <button type="button" class="btn blue cpy-btn" data-src="sc2">Copy Text</button>
       </div>
       <div class="sub-card">
         <h3>Family Follow-Up</h3>
-        <p id="sc3">"When I came out to you, I meant it seriously. It hurts when it gets brushed aside, and I need us to talk when you're ready."</p>
+        <p id="sc3"></p>
         <button type="button" class="btn blue cpy-btn" data-src="sc3">Copy Text</button>
       </div>
     </div>

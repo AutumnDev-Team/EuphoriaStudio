@@ -89,19 +89,33 @@ resetIdle();
 refreshPinUI();
 if (localStorage.getItem("es6_pin")) lockWithPin();
 
-function loadProfile() {
-  const p = readData("es6_prof", { name: "Autumn", pron: "she/her" });
-  el("profileNameIn").value = p.name;
+// --- DYNAMIC USER PERSONALIZATION ---
+function getProf() {
+  return readData("es6_prof", { name: "Friend", pron: "they/them" });
+}
+
+function applyPersonalization() {
+  const p = getProf();
+  el("profileNameIn").value = p.name === "Friend" ? "" : p.name;
   el("profilePronIn").value = p.pron;
   el("heroTitle").textContent = `Welcome to Euphoria Studio, ${p.name} (${p.pron})!`;
   el("tryNameIn").value = p.name;
+  el("tryPronSel").value = p.pron;
+
+  el("sc1").textContent = `"Hey! Wanted to share something real—I'm trans and going by ${p.name} (${p.pron})."`;
+  el("sc2").textContent = `"Hey, quick reminder—I'm going by ${p.name} and using ${p.pron} now. Thanks!"`;
+  el("sc3").textContent = `"When I came out to you as ${p.name}, I meant it seriously. It hurts when it gets brushed aside, and I need us to talk when you're ready."`;
+
+  paintVoiceLine();
+  drawTasks();
+  updatePronouns();
 }
+
 el("saveProfileBtn").onclick = () => {
-  const name = el("profileNameIn").value.trim() || "Autumn";
+  const name = el("profileNameIn").value.trim() || "Friend";
   const pron = el("profilePronIn").value;
   writeData("es6_prof", { name, pron });
-  loadProfile();
-  updatePronouns();
+  applyPersonalization();
 };
 
 function updateStats() {
@@ -138,15 +152,16 @@ el("affPinBtn").onclick = () => {
   if (!a.includes(txt)) { a.unshift(txt); writeData("es6_affs", a); drawAffPins(); }
 };
 
-const defaultTasks = [
-  { id: "d1", txt: "Drink water + hydrate voice" },
-  { id: "d2", txt: "Autumn's Vocal Stint ('Mhm... Hi, I'm Autumn')" },
-  { id: "d3", txt: "Skincare + STAR lip balm" },
-  { id: "d4", txt: "Shoulder drop & posture reset" },
-  { id: "d5", txt: "Wear one piece that sparks euphoria" },
-  { id: "d6", txt: "Log a proud moment in Scrapbook" }
-];
 function drawTasks() {
+  const p = getProf();
+  const defaultTasks = [
+    { id: "d1", txt: "Drink water + hydrate voice" },
+    { id: "d2", txt: `Vocal Stint ('Mhm... Hi, I'm ${p.name}')` },
+    { id: "d3", txt: "Skincare + lip balm" },
+    { id: "d4", txt: "Shoulder drop & posture reset" },
+    { id: "d5", txt: "Wear one piece that sparks euphoria" },
+    { id: "d6", txt: "Log a proud moment in Scrapbook" }
+  ];
   const box = el("chkContainer"); box.innerHTML = "";
   const all = defaultTasks.concat(readData("es6_custom", []));
   const st = readData("es6_state", {});
@@ -176,11 +191,18 @@ el("addTaskBtn").onclick = () => {
 el("resetTaskBtn").onclick = () => { document.querySelectorAll(".chk-item").forEach((b) => b.checked = false); syncTasks(); };
 
 function updatePronouns() {
-  const n = el("tryNameIn").value.trim() || "Autumn", s = el("tryPronSel").value;
-  const p = { she: ["She", "is", "her"], they: ["They", "are", "them"], shethey: ["She", "is", "them"] }[s];
+  const n = el("tryNameIn").value.trim() || getProf().name, s = el("tryPronSel").value;
+  const map = {
+    "she/her": ["She", "is", "her"],
+    "he/him": ["He", "is", "his"],
+    "they/them": ["They", "are", "their"],
+    "she/they": ["She", "is", "their"],
+    "he/they": ["He", "is", "their"]
+  };
+  const p = map[s] || ["They", "are", "their"];
   el("pronPreviewBox").innerHTML = `
-    <p class="quote">"Have you seen <b>${n}</b> play bass? ${p[0]} ${p[1]} awesome onstage!"</p>
-    <p class="quote">"Tell <b>${n}</b> I love ${p[2]} outfit today."</p>
+    <p class="quote">"Have you met <b>${n}</b>? ${p[0]} ${p[1]} awesome!"</p>
+    <p class="quote">"Tell <b>${n}</b> I love ${p[2]} style today."</p>
   `;
 }
 el("runPronBtn").onclick = updatePronouns;
@@ -212,25 +234,29 @@ el("vStartBtn").onclick = () => { if (!vTimer) vTimer = setInterval(() => { if (
 el("vPauseBtn").onclick = () => { clearInterval(vTimer); vTimer = null; };
 el("vResetBtn").onclick = () => { clearInterval(vTimer); vTimer = null; vSec = 300; paintClock(); };
 
-const lines = [
-  "Mhm... Hi, I'm Autumn! It's so good to see you today.",
-  "Mhm... I'm the singer and bass player for Shavano.",
-  "Mhm... Can I get a veggie burrito with extra guac, please?",
-  "Mhm... I love how this katana belt cinches the waist."
-];
 let li = 0;
+function paintVoiceLine() {
+  const name = getProf().name;
+  const lines = [
+    `Mhm... Hi, I'm ${name}! It's so good to see you today.`,
+    `Mhm... Nice to meet you, my name is ${name}.`,
+    `Mhm... Can I get a veggie burrito with extra guac, please?`,
+    `Mhm... I really love how this outfit feels today.`
+  ];
+  el("vPhraseLbl").textContent = `"${lines[li % lines.length]}"`;
+}
 el("vRepsLbl").textContent = localStorage.getItem("es6_reps") || 0;
-el("vNextBtn").onclick = () => { li = (li + 1) % lines.length; el("vPhraseLbl").textContent = `"${lines[li]}"`; };
+el("vNextBtn").onclick = () => { li++; paintVoiceLine(); };
 el("vPlusBtn").onclick = () => {
   const r = Number(localStorage.getItem("es6_reps") || 0) + 1;
   localStorage.setItem("es6_reps", r); el("vRepsLbl").textContent = r; updateStats();
 };
 
 const outfits = [
-  "Leggings + grey arm & leg warmers + fitted black top + katana waist belt",
-  "High-waisted black cargos + cropped baby tee + katana belt + combat boots",
+  "High-waisted cargos + cropped tee + statement belt + combat boots",
   "Open '90s grunge flannel + tucked ribbed tank + high-waisted jeans + chains",
-  "Wide-leg jeans + snug cropped band tee + statement belt + claw-clip hair"
+  "Leggings + grey arm & leg warmers + fitted black top + waist belt",
+  "Wide-leg jeans + snug band tee + layered silver necklaces + boots"
 ];
 el("outfitBtn").onclick = () => { el("outfitLbl").textContent = outfits[Math.floor(Math.random() * outfits.length)]; };
 
@@ -266,7 +292,7 @@ el("goalBtn").onclick = () => {
   const a = readData("es6_goals", []); a.unshift({ t, p: 0 }); writeData("es6_goals", a); el("goalIn").value = ""; drawGoals();
 };
 
-const tips = ["Throw on cozy layers, grab cold water, and play a comfort song.", "Step away from mirrors for 15 minutes and play bass or pet your pets.", "Read back your saved wins in the Scrapbook section."];
+const tips = ["Throw on cozy layers, grab cold water, and play a comfort song.", "Step away from mirrors for 15 minutes and play music or pet your pets.", "Read back your saved wins in the Scrapbook section."];
 let ti = 0;
 el("groundBtn").onclick = () => { ti = (ti + 1) % tips.length; el("groundLbl").textContent = tips[ti]; };
 
@@ -310,10 +336,8 @@ el("importBtn").onclick = () => {
 
 el("wipeBtn").onclick = () => { localStorage.clear(); window.location.reload(); };
 
-loadProfile();
+applyPersonalization();
 drawAffPins();
-drawTasks();
-updatePronouns();
 wireList("es6_wish", "wishIn", "wishBtn", "ulWish");
 wireList("es6_wins", "winIn", "winBtn", "ulWin");
 drawGoals();
