@@ -27,7 +27,8 @@ el("bugSubmitGhBtn").onclick = () => {
   const desc = el("bugText").value.trim() || "Describe what happened here...";
   const title = encodeURIComponent(`[Bug] ${area}`);
   const body = encodeURIComponent(`**Section:** ${area}\n**Details:**\n${desc}\n\n**Browser:** ${navigator.userAgent}`);
-  window.open(`https://github.com{title}&body=${body}`, "_blank");
+  const repoUrl = "https://github.com";
+  window.open(`${repoUrl}?title=${title}&body=${body}`, "_blank");
   closeBug();
 };
 
@@ -89,7 +90,6 @@ resetIdle();
 refreshPinUI();
 if (localStorage.getItem("es6_pin")) lockWithPin();
 
-// --- DYNAMIC USER PERSONALIZATION ---
 function getProf() {
   return readData("es6_prof", { name: "Friend", pron: "they/them" });
 }
